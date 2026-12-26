@@ -1,14 +1,26 @@
-# dsh-idol-theme: 190-idol Windows trial
+# dsh-idol-theme
 
-This public derivative targets 190 Cinderella Girls idols: 188 selectable, 2 pending metadata access. See the [roster report](research/roster/README.md). Selection supports names and romanization. Tap dialogue comes from each idol's BWiki common voice lines (Chinese translations); characters without collected lines fall back to `。。。。。`, and notice text is still a placeholder. The existing palette is unchanged. See [trial and expansion notes](research/two-character-trial.md). The trial has its own dsh-idol-theme package and idol-theme plugin ID, and stores preferences in ~/.dsh/idol-desktop. Keep the old Yukimi package installed but disabled; enable only one theme at a time.
+[中文说明](README.md)
 
-The inherited theme documentation follows; install commands and data paths below have been updated to the current package name.
+**The multi-idol theme is now maintained in [dsh-cgss-idol-theme](https://github.com/AlyceStocking/dsh-cgss-idol-theme), which includes this project's history.** Use the new package for fresh installs. This repository preserves the public trial. Its Windows companion fails to initialize on DSH versions that no longer provide `agents.roots()`.
+
+## Migrating from the old packages
+
+Existing installations do not switch packages automatically. **Do not enable the old and new themes together.** They share some RPC routes, styles, and companion storage.
+
+1. Wait until sessions are idle. Back up the Windows companion preferences at `$DSH_HOME/idol-desktop/preferences.json` if present. The new package reuses `idol-desktop`. Back up the earlier Yukimi-only package's `yukimi-desktop` directory separately; it does not migrate automatically.
+2. In Plugins, disable and remove any installed `dsh-idol-theme` (entry `idol-theme`) or `dsh-yukimi-theme` package.
+3. Follow the [migration and installation guide](https://github.com/AlyceStocking/dsh-cgss-idol-theme/blob/main/README.en.md#migrating-from-the-old-packages) to install `dsh-cgss-idol-theme`. The lightweight npm package requires a separate runtime installation for the Windows companion. Enable both the new package and its `cgss-idol-theme` entry, then fully restart the DSH service or the desktop app and its Host.
+
+## Legacy trial notes
+
+The build, installation, and validation notes below describe the old package only. The trial lists 190 Cinderella Girls idols: **188 selectable and 2 pending**. Search by name or romanization. Tapping the doll selects a Chinese line for its current outfit, falling back to the idol's common lines and finally `。。。。。`. See the [roster report](research/roster/README.md) and [trial and expansion notes](research/two-character-trial.md).
 
 ## The inherited Yukimi theme
 
 A [Sajo Yukimi](https://wiki.biligame.com/imascg/%E4%BD%90%E5%9F%8E%E9%9B%AA%E7%BE%8E) (佐城雪美) theme for the [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) web UI.
 
-This version adds a Windows companion in a transparent, frameless, always-on-top window. It monitors all live root sessions, flips once for each new notice, and shows the selected character's tap line without sound (falling back to `。。。。。` until its lines are collected); notice text is still a placeholder. Questions and approvals remain until settled; turn-ending notices are queued and shown once. Clicking a bubble opens its session in Harness. The in-page pet hides only after the companion is ready; the background, signature and card remain available.
+This version adds a Windows companion in a transparent, frameless, always-on-top window. It monitors live root sessions, flips once for each new notice, and displays the selected idol's scene text when available. Tapping the doll shows dialogue without sound. Questions and approvals remain until settled; turn-ending notices are queued and shown once. Clicking a bubble opens its session in Harness. The in-page pet hides only after the companion is ready; the background, signature and card remain available.
 
 Build with `npm install`, `npm run build:client`, `npm run desktop:package`; run `npm run check` and `npm test`, then quit DSH (the script never terminates processes) and run `npm run desktop:install`. Packaging needs Electron 44.5.1; if the GitHub download fails, pass a local zip with `npm run desktop:package -- --electron-zip-dir <directory>`. Installation creates a complete `.tgz` with the Electron runtime, stores an immutable content-addressed archive under `$DSH_HOME/idol-desktop/packages/`, and uses the Desktop application's own CLI to update the profile dependency. Keep this archive: dependency reinstalls can then restore the complete desktop package instead of the old GitHub default branch. Use `npm run desktop:install -- --bundle-only` to build the archive without installing it. Harness program files are not modified.
 
@@ -30,8 +42,6 @@ Historical messages and code blocks use translucent reading surfaces. The opaque
 
 Restyles the page — colors, background, sidebar, and a few interactive widgets — around Yukimi Sajo from *THE iDOLM@STER Cinderella Girls*.
 
-[中文说明](README.md) · [Original single-character theme preview](https://alycestocking.github.io/dsh-yukimi-theme/)
-
 ## Features
 
 - **Visible background art** with translucent reading surfaces limited to messages and tool content; supports light and dark palettes.
@@ -44,7 +54,7 @@ Restyles the page — colors, background, sidebar, and a few interactive widgets
 
 The threshold is defined by matching client/CSS media queries. In the Web profile, preferences are page-local and reset on reload. The Windows companion saves preferences locally and synchronizes them with the desktop app's page.
 
-## Install the Web profile theme
+## Legacy Web installation (for reference only)
 
 Install with dsh's own plugin management command (the package then appears in the Settings → Plugins management UI):
 
@@ -67,7 +77,7 @@ or `dsh --profile web`.
 
 For Web profile style iteration, edit `lib/client.js` directly. Shared artwork URLs and the fallback line live in `lib/assets.js`; run `npm run build:client` after editing them to regenerate the client asset block.
 
-Tap dialogue is collected by `npm run audit:dialogue` from the wiki's `<idol>/公共语音台词` subpages (batched raw wikitext, rate limited, resumable) into `research/roster/lines.json`; then run `npm run build:characters` and `npm run build:client`. Characters without collected lines use the placeholder. Run `npm run check` and `npm test`.
+`npm run audit:dialogue` collects common lines and `npm run audit:serifu` collects outfit-specific lines from BWiki. Run `npm run build:characters` and `npm run build:client` to embed the collected text, then `npm run check` and `npm test`.
 
 The installed Web profile uses a file copy. For browser-only style or artwork changes, sync the generated `lib/client.js` to that profile's plugin directory and refresh the browser page. Stop and restart `dsh web` if the previous client remains cached.
 
@@ -75,8 +85,9 @@ For the Windows companion, follow the complete build, package and sync workflow 
 
 ## License & credits
 
-- **Code**: MIT License, © 2026 AlyceStocking.
-- **Artwork**: The 190 selectable idols and all illustrations / cards / paper dolls / signatures are © **Bandai Namco Entertainment / Cygames** (*THE iDOLM@STER Cinderella Girls*). This theme only hot-links the [imascg wiki](https://wiki.biligame.com/imascg) image URLs; it does **not bundle or redistribute** any official assets.
+- **Code**: [MIT License](LICENSE), © 2026 AlyceStocking.
+- **Images**: Bandai Namco Entertainment, Cygames, and other rights holders retain the rights to the characters and artwork. The plugin loads images from [BWiki imascg](https://wiki.biligame.com/imascg) URLs and does not bundle official image files.
+- **Dialogue and metadata**: The plugin embeds and distributes collected Chinese dialogue translations and asset metadata. The code's MIT license does not cover third-party content. Check the source site's terms, attribution requirements, and permissions before redistributing it.
 - Personal / fan use only; not for commercial use.
 
 ## Thanks

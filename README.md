@@ -1,21 +1,30 @@
 # dsh-idol-theme
 
-Windows 多角色试验版：收录范围固定为 **190 位灰姑娘女孩偶像**。当前 **188 位可选、2 位待收录**，在现有选择面板中搜索姓名/罗马字，再通过下拉菜单切换。单击台词与小人当前服装对应：取自 BWiki「<角色>/台词列表」中该服装的台词（中文译文），1,850 套服装共 95,544 条（每套约 51 条，全量）；每次单击从当前服装的台词里洗牌抽取，一轮内不重复，新一轮首句也不与上一句相同。该服装没有台词时回退到角色公共语音台词（188 位各 15 条、共 2,820 条），再回退到占位 `。。。。。`。提醒文案仍为占位。配色沿用雪美色板。
+[English](README.en.md)
 
-本仓库为保留上游 main 历史的独立公开副本。修改只同步到 `AlyceStocking/dsh-idol-theme`；原仓库 `AlyceStocking/dsh-yukimi-theme` 只作对照，默认克隆只有 `origin`，需要时自行添加：`git remote add upstream https://github.com/AlyceStocking/dsh-yukimi-theme.git`。
+**多角色主题已合入 [dsh-cgss-idol-theme](https://github.com/AlyceStocking/dsh-cgss-idol-theme)，后续维护在新仓库进行。** 请按新仓库的说明安装或更新。本仓库保留公开试验版。在已移除 `agents.roots()` 的 DSH 版本中，旧版 Windows 桌宠无法完成初始化。
 
-- `npm ci`，`npm run check`，`npm test`：安装开发依赖；`check` 检查各入口语法、190 位角色目录与客户端素材同步，`test` 跑 113 项单元测试。
+## 从旧包迁移
+
+已安装的旧包不会自动换成新包。**请勿同时启用新旧主题**，它们共用部分 RPC 通道、样式和桌宠存储。
+
+1. 等会话空闲后，先备份 Windows 桌宠偏好 `$DSH_HOME/idol-desktop/preferences.json`（如有）。新包沿用 `idol-desktop`；更早的雪美单角色版使用 `yukimi-desktop`，请另行备份，该目录不会自动迁移。
+2. 在「插件」页停用并移除已安装的 `dsh-idol-theme`（内部条目 `idol-theme`）或 `dsh-yukimi-theme`。
+3. 按[新仓库迁移与安装说明](https://github.com/AlyceStocking/dsh-cgss-idol-theme#从旧包迁移)安装 `dsh-cgss-idol-theme`。使用轻量 npm 包运行 Windows 桌宠时，还需单独安装运行时。确认新包和内部条目 `cgss-idol-theme` 均已启用，再完整重启对应的 DSH 服务或桌面应用及 Host。
+
+## 旧版试验记录
+
+以下构建、安装和验证说明仅供复查旧版本，不适用于新包。本试验版目录含 190 位灰姑娘女孩偶像，**188 位可选、2 位待收录**。可按姓名或罗马字搜索。单击小人时优先抽取当前服装的中文台词，没有时回退到角色公共台词，最后才显示 `。。。。。`。
+
+- `npm ci`，`npm run check`，`npm test`：安装开发依赖，检查各入口语法、角色目录与客户端素材同步，再运行单元测试。
 - `npm run desktop:package`，`npm run desktop:preview`：打包 Windows 桌宠并启动隔离预览，预览偏好保存在本仓库 `build/preview-data/`。打包需要 Electron 44.5.1，GitHub 下载失败时可用 `npm run desktop:package -- --electron-zip-dir <目录>` 指定本地 zip。
 - 长按小人打开选择面板：Windows 桌宠使用独立面板窗口，默认在小人右侧、空间不足时左侧，拖动标题栏可单独移动并记住位置，点 × 或 Esc 关闭；Web 页面内的面板跟随小人，6 秒无操作自动收起。
 - 当前名单与素材检查结果见 [190 位收录报告](research/roster/README.md)。
 - 角色、扩展方法、加载限制及人工待办见 [双角色试验说明](research/two-character-trial.md)。
-- 临时版使用独立 `dsh-idol-theme` 包与 `idol-theme` 内部插件标识，偏好保存在 `~/.dsh/idol-desktop/`。旧版 `dsh-yukimi-theme` 可保留安装并禁用。两版主题请互斥启用；目前仍共用兼容 RPC 通道及 CSS 变量。
-
-以下为继承的原主题说明，安装命令与数据目录已改为当前包名。
 
 ## 原主题介绍
 
-一个给 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（`dsh`）Web 界面和 Windows 桌面版用的**佐城雪美（Sajo Yukimi）主题**（现扩展为 190 位偶像可选）。
+一个给 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（`dsh`）Web 界面和 Windows 桌面版用的**佐城雪美（Sajo Yukimi）主题**，后扩展为多角色试验版。
 
 把页面配色、背景、侧栏和几个可交互的小部件，换成《偶像大师 灰姑娘女孩》角色佐城雪美的风格。
 
@@ -39,7 +48,7 @@ Windows 多角色试验版：收录范围固定为 **190 位灰姑娘女孩偶�
 
 阈值位于客户端的媒体查询及匹配的 CSS 中。Web profile 的显示偏好保留在当前页面，刷新后恢复默认值；Windows 桌宠的偏好保存到本地，并同步到桌面版页面。
 
-## 安装
+## 旧版安装记录（仅供参考）
 
 ### Windows 桌宠
 
@@ -110,10 +119,11 @@ Windows 桌宠更新需按上面的「Windows 桌宠」流程重新构建、打�
 ## 版权说明
 
 - **代码**：本仓库代码以 [MIT License](LICENSE) 开源，版权归作者（AlyceStocking）。
-- **素材**：本主题可选的 190 位角色，以及所有立绘 / 卡面 / 纸片小人 / 签名等美术素材，版权均归 **Bandai Namco Entertainment / Cygames**（《偶像大师 灰姑娘女孩》）所有。本主题**只在线引用** [imascg wiki](https://wiki.biligame.com/imascg) 镜像的图片 URL，**不打包、不分发**任何官方素材文件。
+- **图片**：角色与美术素材的权利归 Bandai Namco Entertainment、Cygames 等相应权利人所有。插件通过 [BWiki imascg](https://wiki.biligame.com/imascg) 的外链加载图片，不随包提供官方图片文件。
+- **台词与元数据**：插件内嵌并分发采集的中文台词译文和素材元数据。代码的 MIT 许可不涵盖第三方内容；再分发前请核查来源站条款、署名要求和相关授权。
 - 本项目仅供个人学习与同好交流，请勿用于商业用途。
 
 ## 致谢
 
-- 角色与素材来源：[imascg wiki（萌娘百科镜像）](https://wiki.biligame.com/imascg/佐城雪美)
+- 角色与素材来源：[BWiki imascg](https://wiki.biligame.com/imascg/佐城雪美)
 - 主题配色参考原 wiki 页面中标注的佐城雪美印象色 `#171C8F`。
